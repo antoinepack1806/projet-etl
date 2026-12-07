@@ -17,7 +17,7 @@
   <transform>
     <type>CSVInput</type>
     <name>lecture_livraison</name>
-    <filename>C:\Users\AdminTMT\Desktop\Antoine\School\ETL\projet_fin\data\inputs\livraisons_cremiers.csv</filename>
+    <filename>${INPUTS_DIR}/livraisons_cremiers.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
     <header>Y</header>
@@ -125,7 +125,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>128</xloc>
-      <yloc>176</yloc>
+      <yloc>224</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -136,7 +136,7 @@
   <transform>
     <type>CSVInput</type>
     <name>lecture_liste_cremiers</name>
-    <filename>C:\Users\AdminTMT\Desktop\Antoine\School\ETL\projet_fin\data\inputs\cremiers (1).csv</filename>
+    <filename>${INPUTS_DIR}/cremiers.csv</filename>
     <include_filename>N</include_filename>
     <rownum_field/>
     <header>Y</header>
@@ -239,7 +239,7 @@
     <defaultPathLeafToNull>Y</defaultPathLeafToNull>
     <files>
       <file>
-        <name>C:\Users\AdminTMT\Desktop\Antoine\School\ETL\projet_fin\data\inputs\commandes_web (1).json</name>
+        <name>${INPUTS_DIR}/commandes_web.json</name>
         <filemask/>
         <exclude_filemask/>
         <file_required>N</file_required>
@@ -369,14 +369,6 @@
     <readurl>N</readurl>
     <removeSourceField>N</removeSourceField>
     <defaultPathLeafToNull>Y</defaultPathLeafToNull>
-    <shortFileFieldName/>
-    <extensionFieldName/>
-    <pathFieldName/>
-    <sizeFieldName/>
-    <hiddenFieldName/>
-    <lastModificationTimeFieldName/>
-    <uriNameFieldName/>
-    <rootUriNameFieldName/>
     <files/>
     <fields>
       <field>
@@ -424,6 +416,102 @@
     <GUI>
       <xloc>304</xloc>
       <yloc>432</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>getXMLData</type>
+    <name>lecture_catalogue_produit</name>
+    <file>
+      <name>${INPUTS_DIR}/catalogue_produits.xml</name>
+      <filemask/>
+      <exclude_filemask/>
+      <file_required>N</file_required>
+      <include_subfolders>N</include_subfolders>
+    </file>
+    <include>N</include>
+    <include_field/>
+    <rownum>N</rownum>
+    <rownum_field/>
+    <limit>0</limit>
+    <loopxpath>/catalogue/produit</loopxpath>
+    <fields>
+      <field>
+        <name>reference</name>
+        <xPath>reference</xPath>
+        <type>String</type>
+        <length>-1</length>
+        <format/>
+        <trim_type>none</trim_type>
+        <element_type>Node</element_type>
+        <result_type>valueof</result_type>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>prix_public</name>
+        <xPath>prix_public</xPath>
+        <type>Number</type>
+        <length>-1</length>
+        <format>#.##</format>
+        <trim_type>none</trim_type>
+        <element_type>Node</element_type>
+        <result_type>valueof</result_type>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>tva</name>
+        <xPath>tva</xPath>
+        <type>Number</type>
+        <length>-1</length>
+        <format>#.##</format>
+        <trim_type>none</trim_type>
+        <element_type>Node</element_type>
+        <result_type>valueof</result_type>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <repeat>N</repeat>
+      </field>
+    </fields>
+    <encoding>UTF-8</encoding>
+    <XmlField/>
+    <IsInFields>N</IsInFields>
+    <IsAFile>N</IsAFile>
+    <addresultfile>N</addresultfile>
+    <namespaceaware>N</namespaceaware>
+    <validating>N</validating>
+    <usetoken>N</usetoken>
+    <IsIgnoreEmptyFile>N</IsIgnoreEmptyFile>
+    <doNotFailIfNoFile>Y</doNotFailIfNoFile>
+    <ignorecomments>N</ignorecomments>
+    <readurl>N</readurl>
+    <prunePath/>
+    <shortFileFieldName/>
+    <pathFieldName/>
+    <hiddenFieldName/>
+    <lastModificationTimeFieldName/>
+    <uriNameFieldName/>
+    <rootUriNameFieldName/>
+    <extensionFieldName/>
+    <sizeFieldName/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>128</xloc>
+      <yloc>128</yloc>
     </GUI>
     <partitioning>
       <method>none</method>

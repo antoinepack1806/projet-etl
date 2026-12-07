@@ -6,6 +6,26 @@
   "autoExportMetadataFilename" : "metadata.json",
   "parentProjectName" : "default",
   "config" : {
-    "variables" : [ ]
+    "variables" : [ {
+      "name" : "DATA_DIR",
+      "value" : "${PROJECT_HOME}/data",
+      "description" : "Dossier de données"
+    }, {
+      "name" : "INPUTS_DIR",
+      "value" : "${DATA_DIR}/landing",
+      "description" : "Fichiers reçus, jamais de modification"
+    }, {
+      "name" : "OUTPUTS_DIR",
+      "value" : "${DATA_DIR}/entrepot",
+      "description" : "Fichiers à livrer"
+    }, {
+      "name" : "REJETS_DIR",
+      "value" : "${DATA_DIR}/rejets",
+      "description" : "Fichiers de rejets, avec motifs"
+    }, {
+      "name" : "STAGING_DIR",
+      "value" : "${DATA_DIR}/staging",
+      "description" : "Fichiers intermédiaires, jetables"
+    } ]
   }
 }
