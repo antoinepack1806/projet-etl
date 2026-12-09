@@ -220,14 +220,6 @@
         <collator_strength>0</collator_strength>
         <presorted>N</presorted>
       </field>
-      <field>
-        <name>designation</name>
-        <ascending>Y</ascending>
-        <case_sensitive>N</case_sensitive>
-        <collator_enabled>N</collator_enabled>
-        <collator_strength>0</collator_strength>
-        <presorted>N</presorted>
-      </field>
     </fields>
     <directory>${java.io.tmpdir}</directory>
     <sort_prefix>out</sort_prefix>
@@ -262,9 +254,6 @@
       <field>
         <name>reference</name>
       </field>
-      <field>
-        <name>designation</name>
-      </field>
     </group>
     <fields>
       <field>
@@ -288,7 +277,7 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>720</xloc>
+      <xloc>704</xloc>
       <yloc>112</yloc>
     </GUI>
     <partitioning>
@@ -342,8 +331,290 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>720</xloc>
-      <yloc>256</yloc>
+      <xloc>704</xloc>
+      <yloc>352</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>CSVInput</type>
+    <name>lecture_ventes_web_nettoyees</name>
+    <filename>${STAGING_DIR}/ventes_web_nettoyees.csv</filename>
+    <include_filename>N</include_filename>
+    <rownum_field/>
+    <header>Y</header>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <buffer_size>50000</buffer_size>
+    <lazy_conversion>N</lazy_conversion>
+    <add_filename_result>N</add_filename_result>
+    <parallel>N</parallel>
+    <encoding/>
+    <newline_possible>N</newline_possible>
+    <schemaDefinition/>
+    <ignoreFields>N</ignoreFields>
+    <fields>
+      <field>
+        <name>statut</name>
+        <length>6</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>date</name>
+        <length>19</length>
+        <type>Date</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>numero</name>
+        <length>9</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>reference</name>
+        <length>7</length>
+        <type>String</type>
+        <format/>
+        <trim_type>none</trim_type>
+        <precision>-1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>quantite</name>
+        <length>15</length>
+        <type>Integer</type>
+        <format>#</format>
+        <trim_type>none</trim_type>
+        <precision>0</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+      <field>
+        <name>prix_unitaire</name>
+        <length>15</length>
+        <type>Number</type>
+        <format>#.#</format>
+        <trim_type>none</trim_type>
+        <precision>1</precision>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1664</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>ajout_montants_web</name>
+    <formulas>
+      <formula>
+        <field_name>montant_ht</field_name>
+        <formula>ROUND( [prix_unitaire] * [quantite], 2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>montant_ttc</field_name>
+        <formula>ROUND([montant_ht] * (1 + 5.5 / 100) ,2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>montant_tva</field_name>
+        <formula>ROUND([montant_ttc] - [montant_ht] ,2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1248</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Constant</type>
+    <name>ajout_code_cremier_web</name>
+    <fields>
+      <field>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>WEB</nullif>
+        <name>code_cremier</name>
+        <type>String</type>
+        <format/>
+        <length>-1</length>
+        <precision>-1</precision>
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1088</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>SortRows</type>
+    <name>tri_par_code_cremier_web</name>
+    <fields>
+      <field>
+        <name>code_cremier</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>reference</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <directory>${java.io.tmpdir}</directory>
+    <sort_prefix>out</sort_prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory/>
+    <unique_rows>N</unique_rows>
+    <compress>N</compress>
+    <compress_variables/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>912</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>GroupBy</type>
+    <name>aggregation_par_cremier_et_reference_web</name>
+    <all_rows>N</all_rows>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>grp</prefix>
+    <ignore_aggregate>N</ignore_aggregate>
+    <group>
+      <field>
+        <name>code_cremier</name>
+      </field>
+      <field>
+        <name>reference</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>quantite_vendue</aggregate>
+        <subject>quantite</subject>
+        <type>SUM</type>
+        <valuefield/>
+        <orderfield/>
+      </field>
+      <field>
+        <aggregate>montant_ttc</aggregate>
+        <subject>montant_ttc</subject>
+        <type>SUM</type>
+        <valuefield/>
+        <orderfield/>
+      </field>
+    </fields>
+    <add_linenr>N</add_linenr>
+    <linenr_fieldname/>
+    <give_back_row>N</give_back_row>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>912</xloc>
+      <yloc>240</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>ajustement_prix_unitaire_si_retournee</name>
+    <formulas>
+      <formula>
+        <field_name>prix_unitaire_temp</field_name>
+        <formula>IF([statut]="retournee",-ABS([prix_unitaire]),[prix_unitaire])</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field>prix_unitaire</replace_field>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1456</xloc>
+      <yloc>112</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -370,6 +641,36 @@
     <hop>
       <from>aggregation_par_cremier_et_reference</from>
       <to>chargement_entrepot_rejouable</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ajout_montants_web</from>
+      <to>ajout_code_cremier_web</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ajout_code_cremier_web</from>
+      <to>tri_par_code_cremier_web</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>tri_par_code_cremier_web</from>
+      <to>aggregation_par_cremier_et_reference_web</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>aggregation_par_cremier_et_reference_web</from>
+      <to>chargement_entrepot_rejouable</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>lecture_ventes_web_nettoyees</from>
+      <to>ajustement_prix_unitaire_si_retournee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ajustement_prix_unitaire_si_retournee</from>
+      <to>ajout_montants_web</to>
       <enabled>Y</enabled>
     </hop>
   </order>
