@@ -95,7 +95,7 @@
         <trim_type>both</trim_type>
         <precision>2</precision>
         <currency>$</currency>
-        <decimal>,</decimal>
+        <decimal>.</decimal>
         <group/>
       </field>
       <field>
@@ -511,7 +511,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>128</xloc>
-      <yloc>176</yloc>
+      <yloc>96</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -990,7 +990,7 @@
   </transform>
   <transform>
     <type>SelectValues</type>
-    <name>conversion_en_date_format_ISO</name>
+    <name>conversion_format_date_quantite_et_prix_unitaire</name>
     <fields>
       <select_unspecified>N</select_unspecified>
       <meta>
@@ -1009,13 +1009,380 @@
         <grouping_symbol/>
         <currency_symbol/>
         <encoding/>
-        <roundingType>half_even</roundingType>
+        <roundingType>unnecessary</roundingType>
+      </meta>
+      <meta>
+        <name>quantite</name>
+        <rename>quantite</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <storage_type/>
+        <conversion_mask/>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <encoding/>
+        <roundingType>unnecessary</roundingType>
+      </meta>
+      <meta>
+        <name>prix_unitaire</name>
+        <rename>prix_unitaire</rename>
+        <type>Number</type>
+        <length>-2</length>
+        <precision>-2</precision>
+        <storage_type/>
+        <conversion_mask>#.##</conversion_mask>
+        <date_format_lenient>N</date_format_lenient>
+        <date_format_locale/>
+        <date_format_timezone/>
+        <lenient_string_to_number>N</lenient_string_to_number>
+        <decimal_symbol/>
+        <grouping_symbol/>
+        <currency_symbol/>
+        <encoding/>
+        <roundingType>unnecessary</roundingType>
       </meta>
     </fields>
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
+      <xloc>2000</xloc>
+      <yloc>336</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>retirer_unite_de_quantite</name>
+    <fields>
+      <field>
+        <in_stream_name>quantite</in_stream_name>
+        <out_stream_name/>
+        <use_regex>Y</use_regex>
+        <replace_string>(?i)[\s\u00A0]*pcs?\.?[\s\u00A0]*$</replace_string>
+        <replace_by_string/>
+        <set_empty_string>N</set_empty_string>
+        <replace_field_by_string/>
+        <whole_word>N</whole_word>
+        <case_sensitive>N</case_sensitive>
+        <is_unicode>N</is_unicode>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
       <xloc>1584</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>normaliser_le_signe_de_quantite</name>
+    <fields>
+      <field>
+        <in_stream_name>quantite</in_stream_name>
+        <out_stream_name/>
+        <use_regex>Y</use_regex>
+        <replace_string>(?i)[\s\u00A0]*[---]+[\s\u00A0]*</replace_string>
+        <replace_by_string>-</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <replace_field_by_string/>
+        <whole_word>N</whole_word>
+        <case_sensitive>N</case_sensitive>
+        <is_unicode>N</is_unicode>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1728</xloc>
+      <yloc>336</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>Formula</type>
+    <name>ajout_montants</name>
+    <formulas>
+      <formula>
+        <field_name>montant_ht_brut</field_name>
+        <formula>ROUND( [prix_unitaire] * [quantite], 2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>montant_ht_net</field_name>
+        <formula>ROUND( [montant_ht_brut] * (1 - [remise_pourcentage] / 100) , 2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>montant_ttc</field_name>
+        <formula>ROUND([montant_ht_net] * (1 + 5.5 / 100) ,2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+      <formula>
+        <field_name>montant_tva</field_name>
+        <formula>ROUND([montant_ttc] - [montant_ht_net] ,2)</formula>
+        <value_type>1</value_type>
+        <value_length>-1</value_length>
+        <value_precision>-1</value_precision>
+        <replace_field/>
+        <set_na>N</set_na>
+      </formula>
+    </formulas>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2000</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>TextFileOutput</type>
+    <name>ventes_consolidees</name>
+    <compression>None</compression>
+    <create_parent_folder>Y</create_parent_folder>
+    <separator>;</separator>
+    <enclosure>"</enclosure>
+    <enclosure_forced>N</enclosure_forced>
+    <enclosure_fix_disabled>N</enclosure_fix_disabled>
+    <header>Y</header>
+    <footer>N</footer>
+    <format>DOS</format>
+    <encoding>UTF-8</encoding>
+    <endedLine/>
+    <fileNameInField>N</fileNameInField>
+    <fileNameField/>
+    <schema_definition/>
+    <ignore_fields>N</ignore_fields>
+    <file>
+      <name>${STAGING_DIR}/ventes_consolidees</name>
+      <do_not_open_new_file_init>Y</do_not_open_new_file_init>
+      <extension>csv</extension>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <SpecifyFormat>N</SpecifyFormat>
+      <date_time_format/>
+      <add_to_result_filenames>Y</add_to_result_filenames>
+      <pad>N</pad>
+      <fast_dump>N</fast_dump>
+      <splitevery/>
+    </file>
+    <fields>
+      <field>
+        <name>commentaire</name>
+        <type>String</type>
+        <format/>
+        <length>22</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>cremier</name>
+        <type>String</type>
+        <format/>
+        <length>23</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>date_livraison</name>
+        <type>Date</type>
+        <format>dd/MM/yyyy</format>
+        <length>10</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>designation</name>
+        <type>String</type>
+        <format/>
+        <length>31</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>prix_unitaire</name>
+        <type>String</type>
+        <format/>
+        <length>15</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>quantite</name>
+        <type>Number</type>
+        <format/>
+        <length>5</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>reference</name>
+        <type>String</type>
+        <format/>
+        <length>8</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif/>
+        <trim_type>both</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>montant_ht_brut</name>
+        <type>Number</type>
+        <format>#.##</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>montant_ht_net</name>
+        <type>Number</type>
+        <format>#.##</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>montant_ttc</name>
+        <type>Number</type>
+        <format>#.##</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+      <field>
+        <name>montant_tva</name>
+        <type>Number</type>
+        <format>#.##</format>
+        <length>-1</length>
+        <precision>-1</precision>
+        <currency/>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif/>
+        <trim_type>none</trim_type>
+        <roundingType>half_even</roundingType>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>2176</xloc>
+      <yloc>112</yloc>
+    </GUI>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <attributes/>
+  </transform>
+  <transform>
+    <type>ReplaceString</type>
+    <name>normaliser_le_separateur_de_prix</name>
+    <fields>
+      <field>
+        <in_stream_name>prix_unitaire</in_stream_name>
+        <out_stream_name/>
+        <use_regex>N</use_regex>
+        <replace_string>,</replace_string>
+        <replace_by_string>.</replace_by_string>
+        <set_empty_string>N</set_empty_string>
+        <replace_field_by_string/>
+        <whole_word>N</whole_word>
+        <case_sensitive>N</case_sensitive>
+        <is_unicode>N</is_unicode>
+      </field>
+    </fields>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <GUI>
+      <xloc>1840</xloc>
       <yloc>112</yloc>
     </GUI>
     <partitioning>
@@ -1092,7 +1459,32 @@
     </hop>
     <hop>
       <from>harmonisation_date_dd/MM/yy</from>
-      <to>conversion_en_date_format_ISO</to>
+      <to>retirer_unite_de_quantite</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>retirer_unite_de_quantite</from>
+      <to>normaliser_le_signe_de_quantite</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>conversion_format_date_quantite_et_prix_unitaire</from>
+      <to>ajout_montants</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>ajout_montants</from>
+      <to>ventes_consolidees</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>normaliser_le_signe_de_quantite</from>
+      <to>normaliser_le_separateur_de_prix</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>normaliser_le_separateur_de_prix</from>
+      <to>conversion_format_date_quantite_et_prix_unitaire</to>
       <enabled>Y</enabled>
     </hop>
   </order>
