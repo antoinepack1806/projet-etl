@@ -214,7 +214,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>128</xloc>
-      <yloc>400</yloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -310,7 +310,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>128</xloc>
-      <yloc>96</yloc>
+      <yloc>80</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -675,8 +675,8 @@
     <distribute>Y</distribute>
     <copies>1</copies>
     <GUI>
-      <xloc>1232</xloc>
-      <yloc>480</yloc>
+      <xloc>1248</xloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -899,7 +899,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>432</xloc>
-      <yloc>704</yloc>
+      <yloc>928</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -954,7 +954,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>1024</xloc>
-      <yloc>704</yloc>
+      <yloc>928</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -983,7 +983,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>1024</xloc>
-      <yloc>864</yloc>
+      <yloc>1088</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1018,7 +1018,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>816</xloc>
-      <yloc>704</yloc>
+      <yloc>928</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1047,7 +1047,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>816</xloc>
-      <yloc>864</yloc>
+      <yloc>1088</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1238,7 +1238,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>816</xloc>
-      <yloc>1104</yloc>
+      <yloc>1328</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1268,7 +1268,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>176</xloc>
-      <yloc>624</yloc>
+      <yloc>736</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1297,7 +1297,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>288</xloc>
-      <yloc>400</yloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1326,7 +1326,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>496</xloc>
-      <yloc>400</yloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1355,7 +1355,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>400</xloc>
-      <yloc>624</yloc>
+      <yloc>736</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1384,7 +1384,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>576</xloc>
-      <yloc>624</yloc>
+      <yloc>736</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1413,7 +1413,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>704</xloc>
-      <yloc>400</yloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1445,7 +1445,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>1024</xloc>
-      <yloc>544</yloc>
+      <yloc>512</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1957,7 +1957,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>816</xloc>
-      <yloc>992</yloc>
+      <yloc>1216</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -1992,7 +1992,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>608</xloc>
-      <yloc>704</yloc>
+      <yloc>928</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -2021,7 +2021,7 @@
     <copies>1</copies>
     <GUI>
       <xloc>608</xloc>
-      <yloc>864</yloc>
+      <yloc>1088</yloc>
     </GUI>
     <partitioning>
       <method>none</method>
@@ -2618,7 +2618,166 @@
       <enabled>Y</enabled>
     </hop>
   </order>
-  <notepads/>
+  <notepads>
+    <notepad>
+      <note>Décision de mettre les noms de champs d'entrée en minuscule et de retirer les caractères spéciaux.
+</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>160</xloc>
+      <yloc>176</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>Dédoublonnage et nettoyage sur le nom des crémiers.</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>720</xloc>
+      <yloc>16</yloc>
+      <width>352</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>Quatre formats de date différents en entrées, j'ai pris le parti d'uniformiser au format yyyy-MM-dd
+</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>1248</xloc>
+      <yloc>16</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>La colonne quantitée était polluée par l'unité (pc) ou bien par des signes en double (--)</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>1760</xloc>
+      <yloc>192</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>Même nettoyage qu'au dessus (à optimiser), afin de pouvoir mapper ensuite avec le code_cremier
+</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>240</xloc>
+      <yloc>432</yloc>
+      <width>368</width>
+      <height>48</height>
+    </notepad>
+    <notepad>
+      <note>Traitement et nettoyage des commandes web. J'ai pris la décision de ne pas traiter les commandes avec le statut "annulee"</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>1664</xloc>
+      <yloc>752</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>Si le prix est null, ou si un commentaire spécifie une facture à corriger ou bien une chaîne du froid rompue, on rejette la ligne
+</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>592</xloc>
+      <yloc>832</yloc>
+      <width>400</width>
+      <height>32</height>
+    </notepad>
+  </notepads>
   <attributes/>
   <transform_error_handling/>
 </pipeline>

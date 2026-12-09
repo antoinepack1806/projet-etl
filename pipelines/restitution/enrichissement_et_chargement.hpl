@@ -698,6 +698,50 @@ Seuls les quantités et les prix peuvent être mis à jour.</note>
       <width>320</width>
       <height>32</height>
     </notepad>
+    <notepad>
+      <note>Si la commande web a un statut "retournee", je passe le prix en négatif afin d'être cohérent avec une écriture comptable</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>1216</xloc>
+      <yloc>16</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
+    <notepad>
+      <note>Ajout code_cremier factice 'WEB' afin de coller au schéma de la table de destination</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>832</xloc>
+      <yloc>32</yloc>
+      <width>320</width>
+      <height>32</height>
+    </notepad>
   </notepads>
   <attributes/>
   <transform_error_handling/>

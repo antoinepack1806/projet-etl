@@ -201,8 +201,48 @@
       <description/>
       <type>WRITE_TO_LOG</type>
       <attributes/>
-      <xloc>512</xloc>
+      <xloc>704</xloc>
+      <yloc>672</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <filename>${PROJECT_HOME}/pipelines/restitution/chargement_rejets.hpl</filename>
+      <params_from_previous>N</params_from_previous>
+      <exec_per_row>N</exec_per_row>
+      <clear_rows>N</clear_rows>
+      <clear_files>N</clear_files>
+      <create_parent_folder>N</create_parent_folder>
+      <set_logfile>N</set_logfile>
+      <set_append_logfile>N</set_append_logfile>
+      <logfile/>
+      <logext/>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <loglevel>Basic</loglevel>
+      <wait_until_finished>Y</wait_until_finished>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+      <run_configuration>local</run_configuration>
+      <name>chargement_rejets</name>
+      <type>PIPELINE</type>
+      <attributes/>
+      <xloc>496</xloc>
       <yloc>528</yloc>
+      <parallel>N</parallel>
+      <attributes_hac/>
+    </action>
+    <action>
+      <loglevel>Error</loglevel>
+      <logsubject>chaine_automatisee</logsubject>
+      <logmessage>Une erreur est survenue lors de l'execution du pipeline chargement_rejets</logmessage>
+      <name>trace_echec_chargement_rejets</name>
+      <description/>
+      <type>WRITE_TO_LOG</type>
+      <attributes/>
+      <xloc>496</xloc>
+      <yloc>672</yloc>
       <parallel>N</parallel>
       <attributes_hac/>
     </action>
@@ -327,7 +367,45 @@
       <unconditional>N</unconditional>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>enrichissement_et_chargement</from>
+      <to>chargement_rejets</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>chargement_rejets</from>
+      <to>trace_echec_chargement_rejets</to>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+      <enabled>Y</enabled>
+    </hop>
   </hops>
-  <notepads/>
+  <notepads>
+    <notepad>
+      <note>Si les fichiers nécessaires à la suite de la chaîne sont manquants ou si la base n'est pas accessible, il faut interrompre le processus
+</note>
+      <markdown>Y</markdown>
+      <notetype>GENERAL</notetype>
+      <fontname>Segoe UI</fontname>
+      <fontsize>9</fontsize>
+      <fontbold>N</fontbold>
+      <fontitalic>N</fontitalic>
+      <fontcolorred>14</fontcolorred>
+      <fontcolorgreen>58</fontcolorgreen>
+      <fontcolorblue>90</fontcolorblue>
+      <backgroundcolorred>201</backgroundcolorred>
+      <backgroundcolorgreen>232</backgroundcolorgreen>
+      <backgroundcolorblue>251</backgroundcolorblue>
+      <bordercolorred>14</bordercolorred>
+      <bordercolorgreen>58</bordercolorgreen>
+      <bordercolorblue>90</bordercolorblue>
+      <xloc>976</xloc>
+      <yloc>208</yloc>
+      <width>272</width>
+      <height>64</height>
+    </notepad>
+  </notepads>
   <attributes/>
 </workflow>
